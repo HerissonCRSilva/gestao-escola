@@ -1,0 +1,12 @@
+{
+  "/api/alunos/:id": "/alunos/:id",
+  "/api/alunos": "/alunos",
+  "/api/professores/:id": "/professores/:id",
+  "/api/professores": "/professores",
+  "/api/turmas/:id": "/turmas/:id",
+  "/api/turmas": "/turmas",
+  "/api/notas/:id": "/notas/:id",
+  "/api/notas": "/notas",
+  "/api/dashboard/:id": "/dashboard/:id",
+  "/api/dashboard": "/dashboard"
+}

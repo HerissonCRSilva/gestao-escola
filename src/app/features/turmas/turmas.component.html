@@ -1,0 +1,98 @@
+<div class="turmas">
+  <app-page-header titulo="Turmas" subtitulo="Gerenciamento das turmas ativas" />
+
+  <div class="toolbar">
+    <span class="toolbar__total">{{ turmas.length }} turmas cadastradas</span>
+    <button class="btn btn--primary" type="button" (click)="abrirNovaTurma()">+ Nova Turma</button>
+  </div>
+
+  <app-alert
+    [mensagem]="feedbackOperacao"
+    [tipo]="feedbackTipo"
+    (fechar)="limparFeedback()"
+  />
+
+  @if (carregando) {
+    <p class="empty">Carregando turmas...</p>
+  } @else if (erro) {
+    <p class="empty">{{ erro }}</p>
+  } @else {
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Série</th>
+          <th>Turno</th>
+          <th>Ano Letivo</th>
+          <th>Status</th>
+          <th>Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (turma of turmas; track turma.id) {
+          <tr>
+            <td>{{ turma.nome }}</td>
+            <td>{{ turma.serie }}</td>
+            <td>{{ turnoLabels[turma.turno] }}</td>
+            <td>{{ turma.anoLetivo }}</td>
+            <td>
+              <span class="badge" [class.badge--ativo]="turma.ativa" [class.badge--inativo]="!turma.ativa">
+                {{ turma.ativa ? 'Ativa' : 'Inativa' }}
+              </span>
+            </td>
+            <td class="acoes">
+              <button class="btn btn--ghost" type="button" (click)="abrirEditarTurma(turma)">Editar</button>
+              <button class="btn btn--danger" type="button" (click)="abrirExcluirTurma(turma)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">Nenhuma turma encontrada.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+
+  @if (modalAberto) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>{{ emEdicao ? 'Editar Turma' : 'Nova Turma' }}</h3>
+        <div class="modal-form">
+          <label>Nome <input [(ngModel)]="formTurma.nome" /></label>
+          <label>Serie <input [(ngModel)]="formTurma.serie" /></label>
+          <label>
+            Turno
+            <select [(ngModel)]="formTurma.turno">
+              <option value="matutino">Matutino</option>
+              <option value="vespertino">Vespertino</option>
+              <option value="noturno">Noturno</option>
+            </select>
+          </label>
+          <label>Professor ID <input type="number" [(ngModel)]="formTurma.professorId" /></label>
+          <label>Ano letivo <input type="number" [(ngModel)]="formTurma.anoLetivo" /></label>
+          <label><input type="checkbox" [(ngModel)]="formTurma.ativa" /> Ativa</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharModalTurma()">Cancelar</button>
+          <button class="btn btn--primary" type="button" (click)="salvarTurma()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (modalExcluirAberto && turmaSelecionada) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>Confirmar exclusao</h3>
+        <p>Deseja excluir a turma {{ turmaSelecionada.nome }}?</p>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharExcluirTurma()">Cancelar</button>
+          <button class="btn btn--danger" type="button" (click)="confirmarExclusaoTurma()">Excluir</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

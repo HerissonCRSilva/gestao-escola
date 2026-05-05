@@ -1,0 +1,10 @@
+@if (mensagem) {
+  <p
+    class="alert"
+    aria-live="polite"
+    [class.alert--sucesso]="tipo === 'sucesso'"
+    [class.alert--erro]="tipo === 'erro'"
+  >
+    {{ mensagem }}
+  </p>
+}

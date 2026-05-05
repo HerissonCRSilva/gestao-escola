@@ -1,0 +1,106 @@
+<div class="notas">
+  <app-page-header titulo="Notas" subtitulo="Registro e acompanhamento de notas" />
+
+  <div class="toolbar">
+    <div class="resumo">
+      <span>Media geral: <strong>{{ mediaGeral }}</strong></span>
+    </div>
+    <button class="btn btn--primary" type="button" (click)="abrirNovaNota()">+ Nova Nota</button>
+  </div>
+
+  <app-alert
+    [mensagem]="feedbackOperacao"
+    [tipo]="feedbackTipo"
+    (fechar)="limparFeedback()"
+  />
+
+  @if (carregando) {
+    <p class="empty">Carregando notas...</p>
+  } @else if (erro) {
+    <p class="empty">{{ erro }}</p>
+  } @else {
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Aluno</th>
+          <th>Disciplina</th>
+          <th>Bimestre</th>
+          <th>Nota</th>
+          <th>Situação</th>
+          <th>Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (nota of notas; track nota.id) {
+          <tr>
+            <td>Aluno {{ nota.alunoId }}</td>
+            <td>{{ nota.disciplina }}</td>
+            <td>{{ nota.bimestre }}º Bimestre</td>
+            <td>{{ nota.valor }}</td>
+            <td>
+              <span
+                class="badge"
+                [class.badge--aprovado]="situacao(nota.valor) === 'Aprovado'"
+                [class.badge--recuperacao]="situacao(nota.valor) === 'Recuperação'"
+                [class.badge--reprovado]="situacao(nota.valor) === 'Reprovado'"
+              >
+                {{ situacao(nota.valor) }}
+              </span>
+            </td>
+            <td class="acoes">
+              <button class="btn btn--ghost" type="button" (click)="abrirEditarNota(nota)">Editar</button>
+              <button class="btn btn--danger" type="button" (click)="abrirExcluirNota(nota)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">Nenhuma nota lancada.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+
+  @if (modalAberto) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>{{ emEdicao ? 'Editar Nota' : 'Nova Nota' }}</h3>
+        <div class="modal-form">
+          <label>Aluno ID <input type="number" [(ngModel)]="formNota.alunoId" /></label>
+          <label>Turma ID <input type="number" [(ngModel)]="formNota.turmaId" /></label>
+          <label>Disciplina <input [(ngModel)]="formNota.disciplina" /></label>
+          <label>
+            Bimestre
+            <select [(ngModel)]="formNota.bimestre">
+              <option [ngValue]="1">1</option>
+              <option [ngValue]="2">2</option>
+              <option [ngValue]="3">3</option>
+              <option [ngValue]="4">4</option>
+            </select>
+          </label>
+          <label>Nota <input type="number" step="0.1" [(ngModel)]="formNota.valor" /></label>
+          <label>Data <input type="date" [(ngModel)]="formNota.dataLancamento" /></label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharModalNota()">Cancelar</button>
+          <button class="btn btn--primary" type="button" (click)="salvarNota()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (modalExcluirAberto && notaSelecionada) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>Confirmar exclusao</h3>
+        <p>Deseja excluir a nota de {{ notaSelecionada.disciplina }}?</p>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharExcluirNota()">Cancelar</button>
+          <button class="btn btn--danger" type="button" (click)="confirmarExclusaoNota()">Excluir</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

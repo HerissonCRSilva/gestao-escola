@@ -1,0 +1,155 @@
+{
+  "alunos": [
+    {
+      "id": 1,
+      "nome": "Ana Clara Souza",
+      "email": "ana.clara@escola.edu.br",
+      "matricula": "2024001",
+      "dataNascimento": "2008-03-15",
+      "turmaId": 1,
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "Bruno Henrique Lima",
+      "email": "bruno.lima@escola.edu.br",
+      "matricula": "2024002",
+      "dataNascimento": "2007-11-22",
+      "turmaId": 1,
+      "ativo": true
+    },
+    {
+      "id": 3,
+      "nome": "Carla Fernanda Dias",
+      "email": "carla.dias@escola.edu.br",
+      "matricula": "2024003",
+      "dataNascimento": "2008-07-08",
+      "turmaId": 2,
+      "ativo": false
+    }
+  ],
+  "professores": [
+    {
+      "id": 1,
+      "nome": "Maria Oliveira",
+      "email": "maria.oliveira@escola.edu.br",
+      "disciplina": "Matemática",
+      "ativo": true
+    },
+    {
+      "id": 2,
+      "nome": "João Carlos Pereira",
+      "email": "joao.pereira@escola.edu.br",
+      "disciplina": "Português",
+      "ativo": true
+    },
+    {
+      "id": 3,
+      "nome": "Sandra Melo",
+      "email": "sandra.melo@escola.edu.br",
+      "disciplina": "Ciências",
+      "ativo": false
+    }
+  ],
+  "turmas": [
+    {
+      "id": 1,
+      "nome": "9º Ano A",
+      "serie": "9º Ano",
+      "turno": "matutino",
+      "professorId": 1,
+      "anoLetivo": 2025,
+      "ativa": true
+    },
+    {
+      "id": 2,
+      "nome": "8º Ano B",
+      "serie": "8º Ano",
+      "turno": "vespertino",
+      "professorId": 2,
+      "anoLetivo": 2025,
+      "ativa": true
+    },
+    {
+      "id": 3,
+      "nome": "7º Ano C",
+      "serie": "7º Ano",
+      "turno": "noturno",
+      "professorId": 3,
+      "anoLetivo": 2024,
+      "ativa": false
+    }
+  ],
+  "notas": [
+    {
+      "id": 1,
+      "alunoId": 1,
+      "turmaId": 1,
+      "disciplina": "Matemática",
+      "bimestre": 1,
+      "valor": 8.5,
+      "dataLancamento": "2025-04-10"
+    },
+    {
+      "id": 2,
+      "alunoId": 1,
+      "turmaId": 1,
+      "disciplina": "Português",
+      "bimestre": 1,
+      "valor": 7,
+      "dataLancamento": "2025-04-11"
+    },
+    {
+      "id": 3,
+      "alunoId": 2,
+      "turmaId": 1,
+      "disciplina": "Matemática",
+      "bimestre": 1,
+      "valor": 6.5,
+      "dataLancamento": "2025-04-10"
+    },
+    {
+      "id": 4,
+      "alunoId": 2,
+      "turmaId": 1,
+      "disciplina": "Ciências",
+      "bimestre": 1,
+      "valor": 9,
+      "dataLancamento": "2025-04-12"
+    }
+  ],
+  "dashboard": [
+    {
+      "id": 1,
+      "titulo": "Alunos Matriculados",
+      "valor": 342,
+      "cor": "#1a237e",
+      "rota": "/alunos",
+      "variacao": "+12 no mes"
+    },
+    {
+      "id": 2,
+      "titulo": "Professores Ativos",
+      "valor": 28,
+      "cor": "#1b5e20",
+      "rota": "/professores",
+      "variacao": "+2 no mes"
+    },
+    {
+      "id": 3,
+      "titulo": "Turmas em Andamento",
+      "valor": 14,
+      "cor": "#e65100",
+      "rota": "/turmas",
+      "variacao": "1 encerrada"
+    },
+    {
+      "id": 4,
+      "titulo": "Media Geral",
+      "valor": "7,8",
+      "cor": "#880e4f",
+      "rota": "/notas",
+      "variacao": "+0,3 bimestre"
+    }
+  ]
+}

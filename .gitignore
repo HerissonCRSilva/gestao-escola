@@ -40,3 +40,17 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Cursor / MCP / configuração local com segredos (tokens, servidores)
+.cursor/
+
+# Backups e artefatos locais
+*.bak
+
+# Variáveis de ambiente (segredos)
+.env
+.env.local
+.env.*.local
+
+# MCP descriptors locais no workspace (se existirem)
+mcps/

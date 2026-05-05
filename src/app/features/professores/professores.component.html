@@ -1,0 +1,87 @@
+<div class="professores">
+  <app-page-header titulo="Professores" subtitulo="Gerenciamento do corpo docente" />
+
+  <div class="toolbar">
+    <span class="toolbar__total">{{ professores.length }} professores cadastrados</span>
+    <button class="btn btn--primary" type="button" (click)="abrirNovoProfessor()">+ Novo Professor</button>
+  </div>
+
+  <app-alert
+    [mensagem]="feedbackOperacao"
+    [tipo]="feedbackTipo"
+    (fechar)="limparFeedback()"
+  />
+
+  @if (carregando) {
+    <p class="empty">Carregando professores...</p>
+  } @else if (erro) {
+    <p class="empty">{{ erro }}</p>
+  } @else {
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Disciplina</th>
+          <th>Status</th>
+          <th>Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (prof of professores; track prof.id) {
+          <tr>
+            <td>{{ prof.nome }}</td>
+            <td>{{ prof.email }}</td>
+            <td>{{ prof.disciplina }}</td>
+            <td>
+              <span class="badge" [class.badge--ativo]="prof.ativo" [class.badge--inativo]="!prof.ativo">
+                {{ prof.ativo ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+            <td class="acoes">
+              <button class="btn btn--ghost" type="button" (click)="abrirEditarProfessor(prof)">Editar</button>
+              <button class="btn btn--danger" type="button" (click)="abrirExcluirProfessor(prof)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">Nenhum professor encontrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+
+  @if (modalAberto) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>{{ emEdicao ? 'Editar Professor' : 'Novo Professor' }}</h3>
+        <div class="modal-form">
+          <label>Nome <input [(ngModel)]="formProfessor.nome" /></label>
+          <label>Email <input [(ngModel)]="formProfessor.email" /></label>
+          <label>Disciplina <input [(ngModel)]="formProfessor.disciplina" /></label>
+          <label><input type="checkbox" [(ngModel)]="formProfessor.ativo" /> Ativo</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharModalProfessor()">Cancelar</button>
+          <button class="btn btn--primary" type="button" (click)="salvarProfessor()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (modalExcluirAberto && professorSelecionado) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>Confirmar exclusao</h3>
+        <p>Deseja excluir o professor {{ professorSelecionado.nome }}?</p>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharExcluirProfessor()">Cancelar</button>
+          <button class="btn btn--danger" type="button" (click)="confirmarExclusaoProfessor()">Excluir</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

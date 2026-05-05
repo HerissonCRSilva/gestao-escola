@@ -1,0 +1,91 @@
+<div class="alunos">
+  <app-page-header titulo="Alunos" subtitulo="Gerenciamento de alunos matriculados" />
+
+  <div class="toolbar">
+    <span class="toolbar__total">{{ alunos.length }} alunos cadastrados</span>
+    <button class="btn btn--primary" type="button" (click)="abrirNovoAluno()">+ Novo Aluno</button>
+  </div>
+
+  <app-alert
+    [mensagem]="feedbackOperacao"
+    [tipo]="feedbackTipo"
+    (fechar)="limparFeedback()"
+  />
+
+  @if (carregando) {
+    <p class="empty">Carregando alunos...</p>
+  } @else if (erro) {
+    <p class="empty">{{ erro }}</p>
+  } @else {
+  <div class="table-container">
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Matrícula</th>
+          <th>Nome</th>
+          <th>E-mail</th>
+          <th>Turma</th>
+          <th>Status</th>
+          <th>Acoes</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (aluno of alunos; track aluno.id) {
+          <tr>
+            <td>{{ aluno.matricula }}</td>
+            <td>{{ aluno.nome }}</td>
+            <td>{{ aluno.email }}</td>
+            <td>{{ aluno.turmaId }}</td>
+            <td>
+              <span class="badge" [class.badge--ativo]="aluno.ativo" [class.badge--inativo]="!aluno.ativo">
+                {{ aluno.ativo ? 'Ativo' : 'Inativo' }}
+              </span>
+            </td>
+            <td class="acoes">
+              <button class="btn btn--ghost" type="button" (click)="abrirEditarAluno(aluno)">Editar</button>
+              <button class="btn btn--danger" type="button" (click)="abrirExcluirAluno(aluno)">Excluir</button>
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="6" class="empty">Nenhum aluno encontrado.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+  }
+
+  @if (modalAberto) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>{{ emEdicao ? 'Editar Aluno' : 'Novo Aluno' }}</h3>
+        <div class="modal-form">
+          <label>Nome <input [(ngModel)]="formAluno.nome" /></label>
+          <label>Email <input [(ngModel)]="formAluno.email" /></label>
+          <label>Matricula <input [(ngModel)]="formAluno.matricula" /></label>
+          <label>Data nascimento <input type="date" [(ngModel)]="formAluno.dataNascimento" /></label>
+          <label>Turma ID <input type="number" [(ngModel)]="formAluno.turmaId" /></label>
+          <label><input type="checkbox" [(ngModel)]="formAluno.ativo" /> Ativo</label>
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharModalAluno()">Cancelar</button>
+          <button class="btn btn--primary" type="button" (click)="salvarAluno()">Salvar</button>
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (modalExcluirAberto && alunoSelecionado) {
+    <div class="modal-backdrop">
+      <div class="modal-card">
+        <h3>Confirmar exclusao</h3>
+        <p>Deseja excluir o aluno {{ alunoSelecionado.nome }}?</p>
+        <div class="modal-actions">
+          <button class="btn btn--ghost" type="button" (click)="fecharExcluirAluno()">Cancelar</button>
+          <button class="btn btn--danger" type="button" (click)="confirmarExclusaoAluno()">Excluir</button>
+        </div>
+      </div>
+    </div>
+  }
+</div>

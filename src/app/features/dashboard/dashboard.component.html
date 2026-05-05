@@ -1,0 +1,24 @@
+<div class="dashboard">
+  <app-page-header
+    titulo="Dashboard"
+    subtitulo="Visão geral do Gestor Escolar"
+  />
+
+  @if (carregando) {
+    <p class="empty">Carregando dashboard...</p>
+  } @else if (erro) {
+    <p class="empty">{{ erro }}</p>
+  } @else {
+  <div class="cards-grid">
+    @for (card of estatisticas; track card.titulo) {
+      <a class="stat-card" [routerLink]="card.rota" [style.--card-cor]="card.cor">
+        <span class="stat-card__valor">{{ card.valor }}</span>
+        <span class="stat-card__titulo">{{ card.titulo }}</span>
+        @if (card.variacao) {
+          <small class="stat-card__variacao">{{ card.variacao }}</small>
+        }
+      </a>
+    }
+  </div>
+  }
+</div>
